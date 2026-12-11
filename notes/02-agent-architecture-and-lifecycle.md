@@ -1,14 +1,18 @@
 # Lesson 02 — AI Agent Architecture and Lifecycle
 
-## 1. Core Components of an AI Agent
+## 1. Overview
+
+In this lesson, I learned the core components of an AI Agent and how they work together, including function calling, the agent loop, max iterations, memory vs context, and permissions.
+
+## 2. Core Components of an AI Agent
 
 An AI Agent consists of several components that work together to process user requests and execute tasks.
 
-### 1.1 Model
+### 2.1 Model
 
 The Model receives the user's request, understands what they need, and determines how the system should proceed.
 
-### 1.2 Tools
+### 2.2 Tools
 
 Tools are the capabilities available to the Model to perform operations within the system.
 
@@ -17,7 +21,7 @@ Examples:
 - Connecting to external systems.
 - Performing operations on databases.
 
-### 1.3 System Prompt (Instructions)
+### 2.3 System Prompt (Instructions)
 
 The System Prompt contains the instructions that define the Model's behavior.
 
@@ -26,11 +30,11 @@ It specifies:
 - What the Model cannot do.
 - How the Model should behave in specific situations.
 
-### 1.4 Memory / Context
+### 2.4 Memory / Context
 
 Memory provides the Model with the user's previous conversation history, allowing it to understand past interactions and provide helpful responses.
 
-### 1.5 Guard
+### 2.5 Guard
 
 The Guard is responsible for Validation and Permissions.
 
@@ -42,7 +46,7 @@ The Guard is responsible for Validation and Permissions.
 - Checking whether a user is authorized to use a specific tool.
 - Preventing unauthorized operations.
 
-### 1.6 Agent Runner
+### 2.6 Agent Runner
 
 The Agent Runner is described as the brain of the system because it manages the entire execution process.
 
@@ -53,7 +57,7 @@ Its responsibilities include:
 4. Coordinating the execution process.
 5. Returning the final answer to the user.
 
-## 2. Function Calling
+## 3. Function Calling
 
 Function Calling is the mechanism through which the Model requests the execution of a specific function.
 
@@ -77,11 +81,11 @@ The process works as follows:
 
 The Model does not retrieve the data directly. The function performs the operation and returns the result to the Model.
 
-## 3. Tool Definition and Structure
+## 4. Tool Definition and Structure
 
 A tool consists of several elements that help the Model understand and use it.
 
-### 3.1 Name
+### 4.1 Name
 
 The name identifies the tool.
 
@@ -89,13 +93,13 @@ Example:
 
 `get_ticket`
 
-### 3.2 Description
+### 4.2 Description
 
 The description explains what the tool does and when the Model should use it.
 
 For example, it can instruct the Model to use this function when the user wants information about a specific ticket.
 
-### 3.3 Parameters
+### 4.3 Parameters
 
 Parameters define the input values required by the tool.
 
@@ -105,7 +109,7 @@ Example:
 
 A parameter can be marked as `Required` so the Model knows it must provide that value when calling the function.
 
-### 3.4 Backend Execution
+### 4.4 Backend Execution
 
 Backend Execution is the actual code that runs when the tool is called.
 
@@ -115,11 +119,11 @@ For the `get_ticket` example, it:
 - Retrieves the ticket information if it exists.
 - Returns an appropriate message if the ticket does not exist.
 
-## 4. Tool vs Function vs Skill
+## 5. Tool vs Function vs Skill
 
-The instructor explains that Tool, Function, and Skill can sometimes be used interchangeably, depending on the system.
+Tool, Function, and Skill can sometimes be used interchangeably, depending on the system.
 
-However, he also describes a distinction:
+However, there is also a distinction:
 
 ### Tool / Function
 
@@ -141,7 +145,7 @@ Example:
 
 An `analyze_ticket` skill may call three different tools internally to perform a ticket analysis.
 
-## 5. Agent Loop
+## 6. Agent Loop
 
 The Agent Loop allows the Agent to call multiple functions sequentially.
 
@@ -149,7 +153,7 @@ After the first function executes and returns its result, the Model may determin
 
 The process continues until the Agent reaches the desired result and can respond to the user.
 
-## 6. Max Iterations
+## 7. Max Iterations
 
 Max Iterations defines the maximum number of function calls or execution steps an Agent can perform within a single request.
 
@@ -164,13 +168,13 @@ Max Iterations helps prevent:
 
 It also determines the maximum number of calls the Agent can make within a single request.
 
-## 7. Memory vs Context
+## 8. Memory vs Context
 
 ### Context
 
 Context is the information contained in the message that the Model currently works with.
 
-According to the lesson, it includes:
+It includes:
 - Memory.
 - Results returned by tools.
 - The user's request.
@@ -187,7 +191,7 @@ This information can be retrieved later and provided to the Agent as conversatio
 - Context: The information the Model currently works with.
 - Memory: Historical information stored in the database and retrieved when needed.
 
-## 8. Guard and Permissions
+## 9. Guard and Permissions
 
 The Guard is responsible for controlling permissions and protecting private information.
 
@@ -205,9 +209,13 @@ The Agent must not reveal the ticket information because the requesting customer
 
 The system must identify the user and verify whether the requested ticket belongs to them.
 
-## 9. Key Takeaways
+## 10. Practical Implementation
 
-The lesson introduces the following fundamental concepts before moving into practical coding:
+This lesson was theoretical. No code was written.
+
+## 11. Key Takeaways
+
+In this lesson, I learned the following fundamental concepts before moving into practical coding:
 
 - **Model:** Receives and analyzes user requests.
 - **Tools:** Allow the Model to perform operations within the system.
@@ -222,3 +230,8 @@ The lesson introduces the following fundamental concepts before moving into prac
 - **Skill:** Can combine multiple tools to perform a larger scenario.
 
 These concepts provide the foundation for understanding AI Agents before starting the practical implementation in the upcoming lessons.
+
+## 12. References
+
+- Course: Build AI Agents From Scratch
+- Lesson 02: AI Agent Architecture and Lifecycle

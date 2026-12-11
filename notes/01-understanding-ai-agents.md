@@ -60,7 +60,9 @@ The LLM cannot directly retrieve the ticket from a CRM database unless it has ac
 
 A simplified architecture:
 
+```text
 User → Backend → LLM → Tool → CRM Database
+```
 
 The tool retrieves the requested information and returns its result to the application, which can then provide the result to the user.
 
@@ -121,6 +123,7 @@ It can define:
 
 **Example:**
 
+```text
 You are a customer support assistant.
 
 Rules:
@@ -128,6 +131,7 @@ Rules:
 - Do not reveal private customer information.
 - Use the available tools when necessary.
 - Do not invent information.
+```
 
 The system prompt helps establish the behavior and boundaries of the AI system.
 
@@ -194,7 +198,13 @@ Not every problem requires an AI Agent.
 
 The goal is to choose the simplest architecture that solves the problem effectively.
 
-## 5. Key Takeaways
+## 5. Practical Implementation
+
+This lesson was theoretical. No code was written.
+
+The concepts introduced here will be used in upcoming practical implementations.
+
+## 6. Key Takeaways
 
 - An LLM generates responses based on the input and context it receives.
 - An AI Agent extends an LLM with tools and the ability to execute actions.
@@ -204,12 +214,6 @@ The goal is to choose the simplest architecture that solves the problem effectiv
 - System prompts define instructions and behavioral rules.
 - Chatbots, workflows, and agents serve different purposes.
 - Workflows are suitable for predictable processes, while agents are useful for tasks requiring dynamic decisions.
-
-## 6. Practical Implementation
-
-No standalone code implementation was documented in my notes for this lesson.
-
-The concepts introduced here will be used in upcoming practical implementations.
 
 ## 7. References
 
